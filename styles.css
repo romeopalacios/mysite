@@ -382,6 +382,7 @@ footer{background:#050c12;border-top-color:rgba(232,173,67,.18)}
 .work-visual--don { background: radial-gradient(circle at center, #213748, #09131b 72%); }
 .work-visual--don img { width: 84%; height: 84%; }
 .work-visual--jose { background: radial-gradient(circle at center, #503071, #171022 72%); }
+.work-visual--jose img { translate: 0 -7%; }
 .work-copy { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 3.5vw, 56px); border-left: 1px solid rgba(232,173,67,.22); }
 .work-type { margin: 0 0 auto; color: #e8ad43; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .work-copy h3 { margin: 70px 0 46px; font-size: clamp(52px, 5.5vw, 88px); line-height: .82; letter-spacing: -.065em; }
