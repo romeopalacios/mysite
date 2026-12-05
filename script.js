@@ -1,8 +1,16 @@
-const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: 0.12 });
-  reveals.forEach((element) => observer.observe(element));
-} else { reveals.forEach((element) => element.classList.add('visible')); }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) {
+        target.classList.add('visible');
+        observer.unobserve(target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.documentElement.classList.add('scroll-reveals');
+  document.querySelectorAll('.reveal, .reveal-on-mobile').forEach((element) => observer.observe(element));
+}
 
 const header = document.querySelector('.site-header');
 const heroShape = document.querySelector('.hero-shape');
@@ -27,7 +35,6 @@ const work = document.querySelector('.work');
 if (work) {
   const slides = [...work.querySelectorAll('.work-slide')];
   const dots = [...work.querySelectorAll('.work-dots button')];
-  const counter = work.querySelector('.work-current');
   let activeProject = 0;
 
   const showProject = (index) => {
@@ -42,7 +49,6 @@ if (work) {
       dot.classList.toggle('is-active', isActive);
       dot.setAttribute('aria-pressed', String(isActive));
     });
-    counter.textContent = String(activeProject + 1).padStart(2, '0');
   };
 
   work.querySelector('.work-prev').addEventListener('click', () => showProject(activeProject - 1));
