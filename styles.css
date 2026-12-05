@@ -450,9 +450,9 @@ footer{background:#050c12;border-top-color:rgba(232,173,67,.18)}
   .round-link { display: none; }
 }
 
-/* Mobile hero order: headline, lion, supporting action */
+/* Place the headline above the lion on mobile. */
 @media (max-width: 600px) {
-  .hero { grid-template-rows: auto auto auto; }
+  .hero { grid-template-rows: auto auto; }
   .hero-copy { display: contents; }
   .eyebrow { display: none; }
   .hero h1 {
